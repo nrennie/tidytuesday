@@ -5,9 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+  <link rel="stylesheet" type="text/css" href="weepeople.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <script src="20261215.js"></script>
+  <style>
+    .variable-tabs {
+      border: 1px solid #4b55b3;
+      border-radius: 4px;
+      width: fit-content;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .variable-tabs label {
+      margin: 0;
+      padding: 8px 28px;
+      width: 150px;
+      box-sizing: border-box;
+      text-align: center;
+      font-size: 20px;
+      border-right: 1px solid #4b55b3;
+      cursor: pointer;
+    }
+
+    .variable-tabs label:last-child {
+      border-right: 0;
+    }
+
+    .variable-tabs input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+    }
+
+    .variable-tabs label:has(input:checked) {
+      background: #4b55b3;
+      color: white;
+    }
+
+    .variable-tabs label:has(input:focus-visible) {
+      outline: 2px solid #222;
+      outline-offset: -2px;
+    }
+
+    @media (max-width: 576px) {
+      .variable-tabs {
+        flex-direction: column;
+        width: 180px;
+      }
+
+      .variable-tabs label {
+        width: 180px;
+        border-right: 0;
+        border-bottom: 1px solid #4b55b3;
+      }
+
+      .variable-tabs label:last-child {
+        border-bottom: 0;
+      }
+    }
+  </style>
   
   <title>Title</title>
 </head>
