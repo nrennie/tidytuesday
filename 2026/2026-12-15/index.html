@@ -1,105 +1,143 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-  <link rel="stylesheet" type="text/css" href="weepeople.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <script src="20261215.js"></script>
-  <style>
-    .variable-tabs {
-      border: 1px solid #4b55b3;
-      border-radius: 4px;
-      width: fit-content;
-      margin: 0 auto 1rem;
-      display: flex;
-      justify-content: center;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    .variable-tabs label {
-      margin: 0;
-      padding: 8px 28px;
-      width: 150px;
-      box-sizing: border-box;
-      text-align: center;
-      font-size: 20px;
-      border-right: 1px solid #4b55b3;
-      cursor: pointer;
-    }
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" type="text/css" href="weepeople.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="20261215.js"></script>
+    <style>
+      a {
+        color: #7f055f;
+        text-decoration: none;
+      }
 
-    .variable-tabs label:last-child {
-      border-right: 0;
-    }
+      .maxWidth {
+        max-width: 600px;
+      }
 
-    .variable-tabs input {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-      margin: 0;
-    }
-
-    .variable-tabs label:has(input:checked) {
-      background: #4b55b3;
-      color: white;
-    }
-
-    .variable-tabs label:has(input:focus-visible) {
-      outline: 2px solid #222;
-      outline-offset: -2px;
-    }
-
-    @media (max-width: 576px) {
       .variable-tabs {
-        flex-direction: column;
-        width: 180px;
+        border: 1px solid #7f055f;
+        border-radius: 4px;
+        width: fit-content;
+        margin: 0 auto 1rem;
+        display: flex;
+        justify-content: center;
       }
 
       .variable-tabs label {
-        width: 180px;
-        border-right: 0;
-        border-bottom: 1px solid #4b55b3;
+        margin: 0;
+        padding: 8px 28px;
+        width: 170px;
+        box-sizing: border-box;
+        text-align: center;
+        font-size: 18px;
+        border-right: 1px solid #7f055f;
+        cursor: pointer;
       }
 
       .variable-tabs label:last-child {
-        border-bottom: 0;
+        border-right: 0;
       }
-    }
-  </style>
-  
-  <title>Title</title>
-</head>
-<body>
 
-  <div class="page-wrap">
+      .variable-tabs input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+      }
 
-  <div class="container-fluid text-center center">
-    <h1 class="title">Title</h1>
-  </div>
+      .variable-tabs label:has(input:checked) {
+        background: #7f055f;
+        color: white;
+      }
 
-  <div class="container-fluid text-center">
-    <div class="row center">
-      <div class="col-12 d-flex justify-content-center text-center resize">
-        <div id="chart"></div>
+      .variable-tabs label:has(input:focus-visible) {
+        outline: 2px solid #222;
+        outline-offset: -2px;
+      }
+
+      @media (max-width: 576px) {
+        .variable-tabs {
+          flex-direction: column;
+          width: 180px;
+        }
+
+        .variable-tabs label {
+          width: 180px;
+          border-right: 0;
+          border-bottom: 1px solid #7f055f;
+        }
+
+        .variable-tabs label:last-child {
+          border-bottom: 0;
+        }
+      }
+    </style>
+
+    <title>Title</title>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <div class="container-fluid center maxWidth">
+        <h1 class="title">Who are the <i>People of the Years?</i></h1>
+      </div>
+
+      <div class="container-fluid center maxWidth">
+        <p class="subtitle">
+          Person of the Year is an annual issue of the American news magazine
+          and website <i>Time</i> featuring a person, group, idea, or object
+          that
+          <i
+            >"for better or for worse ... has done the most to influence the
+            events of the year"</i
+          >.
+        </p>
+      </div>
+
+      <div class="container-fluid text-center">
+        <div class="row center">
+          <div class="container-fluid maxWidth">
+            <div id="chart"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fluid center maxWidth">
+        <p>
+          <b>Note</b>: A further 20 groups, ideas or objects have
+          been awarded the <i>Time</i> Person of the Year and these are excluded
+          from the analysis. Where people have been awarded multiple times, they
+          are represented with multiple icons.<br />
+          <b>Data</b>:
+          <a
+            href="https://en.wikipedia.org/wiki/Time_Person_of_the_Year"
+            target="_blank"
+            >Wikipedia</a
+          ><br />
+          <b>Graphic</b>:
+          <a href="https://nrennie.rbind.io/" target="_blank">Nicola Rennie</a>
+          <i class="fa-brands fa-github"></i> <a href="https://github.com/nrennie" target="_blank">nrennie</a>
+        </p>
       </div>
     </div>
-  </div>
 
-</div>
-
-<div class="container-fluid text-center">
-  <footer class="site-footer">
-    <ul class="list-unstyled">
-      <li>
-        Designed by <a href="https://nrennie.rbind.io/" target="_blank">Nicola Rennie</a>.<br>
-      </li>  
-    </ul>
-  </footer>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
-</body>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+      crossorigin="anonymous"
+    ></script>
+  </body>
 </html>
